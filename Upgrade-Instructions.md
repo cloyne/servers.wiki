@@ -10,6 +10,8 @@ There are two containers running PostgreSQL, one on server2 and one on server3. 
 |`export PSQL_NAME=` | `pgsql` | `postgresql` |
 |`export LOG_DIR=` | `/srv/var/log` | `/srv/log` |
 
+For both, set `export VERSION=` whatever version you're upgrading to, e.g. `10`.
+
 To upgrade postgresql database, follow the desired version's [upgrade instructions](https://www.postgresql.org/docs/10/upgrading.html). 
 For existing installation,
 1. From the running `$PSQL_NAME` container, run `sudo -u postgres pg_dumpall >
@@ -22,9 +24,9 @@ For existing installation,
    format, I've just suggested a command that will generate unique names.)
 2. Test out the postgresql container for the new version, by running it with the
    following:
-       `docker run --restart=always --name="$(PSQL_NAME)-new" --hostname="$(PSQL_name)-new" -v
-       "$(LOG_DIR)/postgresql-new":"/var/log/postgresql" -v
-       "$(PSQL_VOL)":"/var/lib/postgresql"`
+       `docker run -d --restart=always --name="$PSQL_NAME-new" --hostname="$PSQL_NAME-new" -v
+       "$LOG_DIR/$PSQL_NAME-new":"/var/log/postgresql" -v
+       "$PSQL_VOL":"/var/lib/postgresql" clonm/postgresql:$VERSION`
    This will start a new container running the new version. WARNING: the line
    above has it use the same storage directory as the existing $PSQL container.
    This is fine as long as the containers are running different versions, but
@@ -35,7 +37,7 @@ For existing installation,
    probably why.
 3. In the `"$(PSQL_NAME)-new"` container, import the backup file you exported:
     `sudo -u postgres psql -d postgres -f
-    /var/lib/postgresql/pgsql_backup_TIMESTAMP_HERE`. See step 1 for how to get
+    "/var/lib/postgresql/pgsql_backup_TIMESTAMP_HERE"`. See step 1 for how to get
     the file name.
 4. Stop the `$(PSQL_NAME)-new` container with `docker stop "$(PSQL_NAME)-new"`.
 5. comment out everything but `postgresql` in pillars/serverX/docker/init.sls,
