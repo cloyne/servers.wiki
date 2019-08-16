@@ -40,5 +40,6 @@ For existing installation,
     "/var/lib/postgresql/pgsql_backup_TIMESTAMP_HERE"`. See step 1 for how to get
     the file name.
 4. Stop the `$(PSQL_NAME)-new` container with `docker stop "$(PSQL_NAME)-new"`.
-5. comment out everything but `postgresql` in pillars/serverX/docker/init.sls,
+5. Update the tag in pillars/serverX/docker/postgresql.sls to $VERSION
+6. comment out everything but `postgresql` in pillars/serverX/docker/init.sls,
    and then follow the steps [here](https://github.com/cloyne/servers/blob/master/README.md) for syncing server2.
