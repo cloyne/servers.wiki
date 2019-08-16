@@ -43,3 +43,7 @@ For existing installation,
 5. Update the tag in pillars/serverX/docker/postgresql.sls to $VERSION
 6. comment out everything but `postgresql` in pillars/serverX/docker/init.sls,
    and then follow the steps [here](https://github.com/cloyne/servers/blob/master/README.md) for syncing server2.
+
+## OwnCloud only
+
+7. update `/srv/storage/owncloud/www/config.php` database version
