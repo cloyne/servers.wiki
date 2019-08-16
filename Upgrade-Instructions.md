@@ -14,7 +14,15 @@ For both, set `export VERSION=` whatever version you're upgrading to, e.g. `10`.
 
 To upgrade postgresql database, follow the desired version's [upgrade instructions](https://www.postgresql.org/docs/10/upgrading.html). 
 For existing installation,
-1. From the running `$PSQL_NAME` container, run `sudo -u postgres pg_dumpall >
+1. Exec into the existing container with `docker exec -ti $PSQL_NAME /bin/bash --login`
+
+   1. export the correct database name:
+
+      | command | argument - server2 | argument - server3 |
+      |---------|--------------------|--------------------|
+      |`export PSQL_USERNAME=` | `postgres` | `owncloud` |
+      
+   2. Run `sudo -u $PSQL_USERNAME pg_dumpall >
    "var/lib/postgresql/pgsql_backup_$(date)"` to create a backup of the entire
    database within the volume accessible from outside the container. You can
    check the name of the created file by listing files sorted by date with `ls
@@ -35,11 +43,12 @@ For existing installation,
    "postmaster.pid" contains wrong PID` and `The postmaster has commanded this
    server process to roll back the current transaction and exit`, that is
    probably why.
-3. In the `"$(PSQL_NAME)-new"` container, import the backup file you exported:
-    `sudo -u postgres psql -d postgres -f
+3. In the `"$PSQL_NAME-new"` container, **set $PSQL_USERNAME as above** and
+   import the backup file you exported:
+    `sudo -u $PSQL_USERNAME psql -d postgres -f
     "/var/lib/postgresql/pgsql_backup_TIMESTAMP_HERE"`. See step 1 for how to get
     the file name.
-4. Stop the `$(PSQL_NAME)-new` container with `docker stop "$(PSQL_NAME)-new"`.
+4. Stop the `$PSQL_NAME-new` container with `docker stop "$PSQL_NAME-new"`.
 5. Update the tag in pillars/serverX/docker/postgresql.sls to $VERSION
 6. comment out everything but `postgresql` in pillars/serverX/docker/init.sls,
    and then follow the steps [here](https://github.com/cloyne/servers/blob/master/README.md) for syncing server2.
