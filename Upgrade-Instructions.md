@@ -1,6 +1,6 @@
 Specific instructions for upgrading different containers.
 
-# [PostgreSQL](https://github.com/clonm/docker-postgresql)
+# [PostgreSQL](https://github.com/clonm/docker-postgresql) (for [owncloud](https://github.com/cloyne/docker-owncloud) and [sympa](https://github.com/cloyne/docker-sympa)
 
 There are two containers running PostgreSQL, one on server2 and one on server3. Start out by configuring some environment variables for your working environment
 
@@ -49,7 +49,3 @@ For existing installation,
 5. Update the tag in pillars/serverX/docker/postgresql.sls to $VERSION
 6. Comment out everything but `postgresql` in pillars/serverX/docker/init.sls,
    and then follow the steps [here](https://github.com/cloyne/servers/blob/master/README.md) for syncing server2.
-
-## OwnCloud only
-
-7. update `/srv/storage/owncloud/www/config.php` database version
