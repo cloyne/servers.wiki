@@ -1,6 +1,6 @@
 Specific instructions for upgrading different containers.
 
-# [PostgreSQL](https://github.com/clonm/docker-postgresql) (for [owncloud](https://github.com/cloyne/docker-owncloud) and [sympa](https://github.com/cloyne/docker-sympa)
+# [PostgreSQL](https://github.com/clonm/docker-postgresql) (for [owncloud](https://github.com/cloyne/docker-owncloud) and [sympa](https://github.com/cloyne/docker-sympa))
 
 There are two containers running PostgreSQL, one on server2 and one on server3. Start out by configuring some environment variables for your working environment
 
