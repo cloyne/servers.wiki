@@ -1,9 +1,9 @@
 # On Windows 10 Home
+## Option One: Docker Desktop
 1. Enable virtualization:
     1. Go to settings -> turn windows features on or off
     2. Check `Virtual Machine Platform` and `Windows Hypervisor Platform`
-    3. Check `Windows Subsystem for Linux`. This may not be strictly necessary for Docker but it's a good idea
-    4. You may need to enable virtualization in BIOS - how to do this will depend on your PC
+    3. You may need to enable virtualization in BIOS - how to do this will depend on your PC
 
 2. Enable Hyper-V components
     1. Open a text editor and save the following as `hyper-v_install.bat`:
@@ -23,3 +23,9 @@
 3. Log in (create an account if necessary) and download the installer for [Docker for Windows](https://hub.docker.com/editions/community/docker-ce-desktop-windows)
 4. Run the installer. If it says you need Windows Professional, something went wrong in a previous step. Check [this forum post](https://forums.docker.com/t/installing-docker-on-windows-10-home/11722/29) for advice on fixing it. Leave the box for creating windows containers unchecked.
 5. Follow the steps in 3 again to change `EditionID` back to `Core`.
+6. [Optional] [set up ubuntu to interface with docker for windows](https://devblogs.microsoft.com/commandline/cross-post-wsl-interoperability-with-docker/)
+
+## Option Two: Ubuntu for Windows
+1. Go to settings -> turn windows features on or off and Check `Windows Subsystem for Linux`.
+2. Go to the Windows store and install Ubuntu
+3. Follow instructions to [run docker within Ubuntu](https://medium.com/faun/docker-running-seamlessly-in-windows-subsystem-linux-6ef8412377aa). This is slower than following the Option One instructions and [setting up ubuntu to talk to Docker for Windows](https://devblogs.microsoft.com/commandline/cross-post-wsl-interoperability-with-docker/).
