@@ -1,0 +1,3 @@
+## Rebuilding server 2 to be hosted outside cloyne:
+ 10/08/19 Dru Ellie and Jonathan worked on rebuilding server 2 so that it is hosted outside of cloyne (in new york) so that the listserve will continue working even if the power goes out at cloyne. We hope to accomplish this by using SSH which require the use of pip to install a virtual environment (use pip virtualenv). The roster was updated with the new IP and we entered the command lines as instructed in the read.me.  It didn’t work because of the server using an old version (2.7) of python. Next we will try and update the version of python before creating the virtual environment.
+
