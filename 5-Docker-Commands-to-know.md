@@ -11,7 +11,8 @@ and start up any services specified there. This will run in your current termina
 allowing you to ^C the running services but blocking you from using that window.
 If you aren't using something like [tmux](https://github.com/tmux/tmux) then you
 likely will want to add the `-d` flag, which "detaches" the process from the
-current terminal's stdout. If you want to use a different file then add the 
+current terminal's stdout. To stop the processes when using `-d` run `docker-compose down`.
+If you want to use a different file then add the 
 `-f alternate-file.yaml` flag along with the different file you want to use.
 
 An example usage of the command from the [clonm/docker-openldap](https://github.com/clonm/docker-openldap)
@@ -20,4 +21,5 @@ is
     docker-compose up -f docker-rocketchat.yaml -d
 
 # `docker container prune`
+This is how you remove old not in use docker containers.
 
