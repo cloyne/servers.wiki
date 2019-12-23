@@ -35,3 +35,16 @@ Example usage:
 
     docker container prune
 
+# `docker network prune`
+Docker networks much like containers ought to be built automatically. Just like
+container prune, network prune removes docker networks. 
+
+If you are moving from fixing one set of containers to another 
+(e.g. [cloyne/docker-rocketchat](https://github.com/cloyne/docker-rocketchat) to 
+[clonm/docker-openldap](https://github.com/clonm/docker-openldap) )
+and you get some odd form of network error, bring all containers down and run 
+a prune. That should fix things up.
+
+Example usage:
+
+    docker network prune
