@@ -15,11 +15,23 @@ current terminal's stdout. To stop the processes when using `-d` run `docker-com
 If you want to use a different file then add the 
 `-f alternate-file.yaml` flag along with the different file you want to use.
 
-An example usage of the command from the [clonm/docker-openldap](https://github.com/clonm/docker-openldap)
+An example usage of the command that shows both flags from the [clonm/docker-openldap](https://github.com/clonm/docker-openldap)
 is
 
     docker-compose up -f docker-rocketchat.yaml -d
 
 # `docker container prune`
-This is how you remove old not in use docker containers.
+Much of the docker philosophy can be summed up in this command. You don't want
+to build a working system that does something, you want to build a system that
+builds systems. To that end you won't want old versions of what you're building
+to stick around, it turns out to be a lot faster to burn everything down and
+rebuild.
+
+You want to run `docker container prune` every time you want to reset a system.
+In general it is safe to run every time you want to bring containers down and
+take them back up. It won't kill currently running containers. 
+
+Example usage:
+
+    docker container prune
 
