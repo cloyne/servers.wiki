@@ -16,7 +16,7 @@ If you want to use a different file then add the
 `-f alternate-file.yaml` flag along with the different file you want to use.
 
 An example usage of the command that shows both flags from the [clonm/docker-openldap](https://github.com/clonm/docker-openldap)
-is
+is:
 
     docker-compose up -f docker-rocketchat.yaml -d
 
@@ -41,10 +41,28 @@ container prune, network prune removes docker networks.
 
 If you are moving from fixing one set of containers to another 
 (e.g. [cloyne/docker-rocketchat](https://github.com/cloyne/docker-rocketchat) to 
-[clonm/docker-openldap](https://github.com/clonm/docker-openldap) )
+[clonm/docker-openldap](https://github.com/clonm/docker-openldap))
 and you get some odd form of network error, bring all containers down and run 
 a prune. That should fix things up.
 
 Example usage:
 
     docker network prune
+
+# `docker build [-t] /dir/to/build`
+When you make a change to the Dockerfile a container is based on for testing you
+will need to build it locally to see the effects. This is especially important
+if you are installing a new package, or changing major environment variables.
+
+The `-t` flag allows you to specify a "tag" to give the newly built container.
+You will usually need to do this with docker-compose, as it will try to pull
+tagged containers matching the name it is provided unless one with the correct
+tag is already on the system. 
+
+On a unix based system the '/dir/to/build' will usually be '.' the current 
+directory if you are editing the Dockerfile from the directory it resides in.
+
+An example of building the Cloyne's [Rocket.Chat](https://github.com/cloyne/docker-rocketchat)
+service for local testing is:
+
+    docker build -t cloyne/rocketchat .
