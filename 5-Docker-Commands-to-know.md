@@ -11,7 +11,7 @@ and start up any services specified there. This will run in your current termina
 allowing you to ^C the running services but blocking you from using that window.
 If you aren't using something like [tmux](https://github.com/tmux/tmux) then you
 likely will want to add the `-d` flag, which "detaches" the process from the
-current terminal's stdout. To stop the processes when using `-d` run `docker-compose down`.
+current terminal's STDOUT. To stop the processes when using `-d` run `docker-compose down`.
 If you want to use a different file then add the 
 `-f alternate-file.yaml` flag along with the different file you want to use.
 
@@ -66,3 +66,36 @@ An example of building the Cloyne's [Rocket.Chat](https://github.com/cloyne/dock
 service for local testing is:
 
     docker build -t cloyne/rocketchat .
+
+# `docker exec [--user] [-ti] containername command`
+Only now that you've made it to the end of the list do you actually find out how
+to tell a container to do something. This isn't an accident. Whenever there is a
+command that should be run on a container for it to function, that should be
+in the Dockerfile or the docker-compose.yaml file. `docker exec` should be used
+to test what it is you need to put in one of those files, and to diagnose what
+is going wrong in a system when logs don't show you. 
+
+The `-t` flag allocates a pseudo-TTY (think:thing that a shell runs in). The
+`-i` flag is for "interactive" mode, keeping STDIN open even while not actively
+writing to it. You usually will use both of these together to you can run a login
+shell (usually bash). `--user` allows you to specify the user to run a command
+as, usually root.
+
+An example of using exec to open an interactive shell for rocketchat is:
+
+    docker exec --user root -ti rocketchat /bin/bash --login
+
+## Need more info on a command?
+If you need to know more on anything docker related consult the man pages.
+Man (short for manual) has detailed, albeit terse explanations of commands.
+For example to see more on how `docker network prune` works run:
+
+    man docker-network-prune
+
+Similarly to learn more on `docker exec`:
+
+    man docker-exec
+
+There is always more to learn when it comes to tech. These commands should help
+you get started, but always keep learning more.
+
