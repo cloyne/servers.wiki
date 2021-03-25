@@ -1,5 +1,16 @@
 # Definitions:
 
+## Ansible:
+[Ansible](https://github.com/ansible/ansible) is a server automation software. Ansible has different uses and capabilities, but we use it to "build" our servers according to our needs and specifications. Ansible is agentless — which means it actually runs on our personal computers, rather than the servers.
+
+Here is a metaphor. Let's say we are a collective that builds kids playgrounds on abandoned lots. We decide to put a playground on some lot, which we'll call ServerX. In order to put swings and stuff, first we need a sandbox. So we put out an announcement on our radio station, "Hey, let's go to ServerX and build a sandbox. Bring wood, nails, and sand." If people get there, and there's no sandbox, they'll start building. If there's already a sandbox, they won't do anything.
+
+For Ansible, this broadcast is called running a **playbook**. Playbooks describe the desired end state (i.e. we want a sandbox, or, we want 2 Docker containers). You describe what sort of environment(s) you want, and if it's not there, your computer running Ansible will built it according to your specifications.
+
+Playbooks contain **plays**; plays contain **tasks**; Tasks contain **modules**. Tasks run sequentially.
+
+To learn more, this short ["What is Ansible?"](https://www.ansible.com/resources/videos/quick-start-video) video may be helpful.
+
 ## Container:
  Containers are similar to virtual machines in resource isolation and allocation benefits, but function differently because containers virtualize the operating system instead of hardware.
 
