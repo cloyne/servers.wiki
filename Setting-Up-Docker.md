@@ -29,3 +29,18 @@
 1. Go to settings -> turn windows features on or off and Check `Windows Subsystem for Linux`.
 2. Go to the Windows store and install Ubuntu
 3. Follow instructions to [run docker within Ubuntu](https://medium.com/faun/docker-running-seamlessly-in-windows-subsystem-linux-6ef8412377aa). This is slower than following the Option One instructions and [setting up ubuntu to talk to Docker for Windows](https://devblogs.microsoft.com/commandline/cross-post-wsl-interoperability-with-docker/).
+
+# On Mac OS
+
+1. [Download Docker Desktop](https://docs.docker.com/docker-for-mac/install/) directly from the website.
+   1. As of Feb 2021, if you have an Apple Silicon Mac, you will need to use a [separate beta](https://docs.docker.com/docker-for-mac/apple-m1/) version.
+   2. To figure out if you have an Apple Silicon Mac or not, visit [this page](https://support.apple.com/en-us/HT211814) on Apple support.
+
+2. Open the Terminal. Run `xcode-select --install` to download and install the Command Line Tools, which are required to use Docker.
+
+3. Open the Docker Desktop app by clicking on it.
+   1. If it endlessly loads, try disabling the Apple Firewall. You can do this by going to System Preferences -> Security and Privacy. In the Firewall tab, you can either disable the firewall completely or go to "Firewall Options." There, you want to uncheck the box next to "Block all incoming connections," if it is checked.
+
+4. When Docker is ready, the whale icon in your top menu bar will stop blinking and clicking on it will show "Docker Desktop is running."
+
+_As tested on a M1 MacBook Pro running Big Sur 11.1_
