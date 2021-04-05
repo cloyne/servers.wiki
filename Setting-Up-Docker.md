@@ -1,4 +1,5 @@
-# On Windows 10 Home ## Option One: Docker Desktop
+# On Windows 10 Home 
+## Option One: Docker Desktop
 1. Enable virtualization:
     1. Go to settings -> turn windows features on or off
     2. Check `Virtual Machine Platform` and `Windows Hypervisor Platform`
